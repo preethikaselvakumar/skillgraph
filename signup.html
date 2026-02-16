@@ -1,0 +1,64 @@
+<html> 
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <title>Sign Up - SkillGraph</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <!-- HEADER -->
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7edf4] px-10 py-3">
+            <div class="flex items-center gap-4 text-[#0d141c]"><a href="/" class="flex items-center gap-4 text-[#0d141c]"><div class="size-4"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor"></path></svg></div><h2 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em]">SkillGraph</h2></a></div>
+            <div class="flex flex-1 justify-end gap-8"><div class="flex items-center gap-9"><a class="text-[#0d141c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="/">Home</a><a class="text-[#0d141c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="about.html">About</a><a class="text-[#0d141c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="/contact.html">Contact</a></div><a href="/login.html" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#e7edf4] text-[#0d141c] text-sm font-bold leading-normal tracking-[0.015em]"><span class="truncate">Log In</span></a></div>
+        </header>
+
+        <main class="flex-1 px-10 py-8 bg-slate-100 flex items-center justify-center">
+          <div class="w-full max-w-md mx-auto bg-white p-8 rounded-lg shadow-md border border-slate-200">
+            <h2 class="text-[#0d141c] text-3xl font-bold text-center">Create Your Account</h2>
+            
+            <!-- Flash messages -->
+          
+                 
+            <!-- Changed form -->
+            <form method="POST" action="{{ url_for('signup') }}" class="mt-8 space-y-6">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="space-y-4 rounded-md">
+                 <div>
+                  <label for="full-name" class="text-[#0d141c] text-base font-medium leading-normal pb-2">Full Name</label>
+                  <input id="full-name" name="name" type="text" required class="form-input mt-1 flex w-full min-w-0 flex-1 rounded-lg text-[#0d141c] focus:outline-0 focus:ring-1 focus:ring-[#0d80f2] border border-[#cedbe8] bg-slate-50 h-14 placeholder:text-[#49739c] p-4 text-base" placeholder="your name">
+                </div>
+                <div>
+                  <label for="email-address" class="text-[#0d141c] text-base font-medium leading-normal pb-2">Email Address</label>
+                  <input id="email-address" name="email" type="email" required class="form-input mt-1 flex w-full min-w-0 flex-1 rounded-lg text-[#0d141c] focus:outline-0 focus:ring-1 focus:ring-[#0d80f2] border border-[#cedbe8] bg-slate-50 h-14 placeholder:text-[#49739c] p-4 text-base" placeholder="you@example.com">
+                </div>
+                <div>
+                  <label for="password" class="text-[#0d141c] text-base font-medium leading-normal pb-2">Password</label>
+                  <input id="password" name="password" type="password" required class="form-input mt-1 flex w-full min-w-0 flex-1 rounded-lg text-[#0d141c] focus:outline-0 focus:ring-1 focus:ring-[#0d80f2] border border-[#cedbe8] bg-slate-50 h-14 placeholder:text-[#49739c] p-4 text-base" placeholder="••••••••">
+                </div>
+              </div>
+              <div>
+                <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-[#0d80f2] hover:bg-blue-700">
+                  Sign Up
+                </button>
+              </div>
+            </form>
+            <p class="mt-4 text-center text-sm text-[#49739c]">
+              Already have an account?
+              <a href="/" class="font-medium text-[#0d80f2] hover:text-blue-500">
+                Log in
+              </a>
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

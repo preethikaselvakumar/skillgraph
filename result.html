@@ -1,0 +1,244 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <title>Quiz Results - SkillGraphAI</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div
+      class="relative flex size-full min-h-screen flex-col bg-slate-100 group/design-root overflow-x-hidden"
+      style='font-family: Inter, "Noto Sans", sans-serif;'
+    >
+      <div class="layout-container flex h-full grow flex-col">
+        <!-- HEADER -->
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid bg-white border-b-slate-200 px-10 py-3"
+        >
+          <div class="flex items-center gap-4 text-[#0d141c]">
+            <a href="index.html" class="flex items-center gap-4 text-[#0d141c]">
+              <div class="size-6">
+                <svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </div>
+              <h2
+                class="text-black text-xl font-bold leading-tight tracking-[-0.015em]"
+              >
+                SkillGraphAI
+              </h2>
+            </a>
+          </div>
+          <div
+            class="flex flex-1 justify-end items-center gap-8"
+          >
+            <div class="flex items-center gap-9">
+              <a
+                class="text-slate-500 text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors"
+                href="dashboard.html"
+                >Dashboard</a
+              >
+              <a
+                class="text-slate-500 text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors"
+                href="roadmap.html"
+                >Roadmaps</a
+              >
+              <a
+                class="text-slate-500 text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors"
+                href="savedcourse.html"
+                >My Library</a
+              >
+            </div>
+            <div class="flex items-center gap-4">
+              <a
+                href="index.html"
+                class="text-slate-500 text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors"
+                >Logout</a
+              >
+              <a href="profile.html"
+                ><div
+                  id="header-profile-pic"
+                  class="size-8 rounded-full bg-center bg-no-repeat bg-cover border-2 border-transparent hover:border-[#0d80f2] transition"
+                ></div
+              ></a>
+            </div>
+          </div>
+        </header>
+        <main class="flex-1 px-10 py-8 flex items-center justify-center">
+          <div class="w-full max-w-5xl mx-auto text-center">
+            <h1
+              class="text-[#0d141c] text-4xl font-bold leading-tight tracking-tight"
+            >
+              Your Career Recommendations
+            </h1>
+            <p class="text-slate-500 text-lg font-normal leading-normal mt-2">
+              Based on your answers, here are the top career paths that align with
+              your interests.
+            </p>
+            <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div id="top-match-container">
+                <!-- Top Match Card will be dynamically inserted here -->
+              </div>
+              <div id="second-match-container">
+                <!-- Second Match Card will be dynamically inserted here -->
+              </div>
+            </div>
+            <div class="mt-12">
+              <a
+                href="roadmap.html"
+                class="inline-block min-w-[84px] max-w-[480px] cursor-pointer rounded-lg h-12 px-5 bg-[#0d80f2] text-slate-50 text-base font-bold leading-loose tracking-[0.015em]"
+              >
+                <span class="truncate">Explore All 90 Roadmaps</span>
+              </a>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const recommendedCareers = {
+        technical: [
+          {
+            id: "software-engineer",
+            title: "Software Engineer",
+            desc: "A versatile problem-solver who designs, develops, and maintains software applications.",
+            img: "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            tags: ["Logic", "Problem-Solving", "Building"],
+          },
+          {
+            id: "data-scientist",
+            title: "Data Scientist",
+            desc: "Extract meaningful insights from complex data sets using statistical analysis and machine learning.",
+            img: "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            tags: ["Analysis", "Statistics", "AI"],
+          },
+        ],
+        creative: [
+          {
+            id: "ux-ui-designer",
+            title: "UX/UI Designer",
+            desc: "Craft intuitive and beautiful digital experiences for users of websites and applications.",
+            img: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            tags: ["Empathy", "Visuals", "User-Centric"],
+          },
+          {
+            id: "graphic-designer",
+            title: "Graphic Designer",
+            desc: "Create visual concepts for branding, advertising, and marketing materials to communicate ideas.",
+            img: "https://images.pexels.com/photos/1647976/pexels-photo-1647976.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            tags: ["Art", "Branding", "Communication"],
+          },
+        ],
+        business: [
+          {
+            id: "product-manager",
+            title: "Product Manager",
+            desc: "Act as the 'CEO' of a product, guiding its strategy, roadmap, and feature definition.",
+            img: "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            tags: ["Strategy", "Leadership", "Vision"],
+          },
+          {
+            id: "digital-marketer",
+            title: "Digital Marketer",
+            desc: "Drive online growth and brand awareness through channels like SEO, social media, and PPC.",
+            img: "https://images.pexels.com/photos/6476587/pexels-photo-6476587.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+            tags: ["Growth", "Analytics", "Campaigns"],
+          },
+        ],
+      };
+
+      function createMatchCard(career, isTopMatch) {
+        const titleClass = isTopMatch ? "text-3xl" : "text-2xl";
+        const containerClass = isTopMatch
+          ? "border-2 border-[#0d80f2] shadow-xl"
+          : "shadow-md";
+
+        return `
+                <div class="bg-white rounded-lg ${containerClass} overflow-hidden text-left flex flex-col h-full">
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div>
+                            <p class="font-semibold ${
+                              isTopMatch ? "text-[#0d80f2]" : "text-slate-500"
+                            }">${isTopMatch ? "Your Top Match" : "Second Strong Match"}</p>
+                            <h3 class="${titleClass} font-bold text-[#0d141c] mt-1">${
+          career.title
+        }</h3>
+                            <p class="text-slate-500 mt-2">${career.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const resultsData = localStorage.getItem("quizResults");
+        const topMatchContainer = document.getElementById("top-match-container");
+        const secondMatchContainer = document.getElementById(
+          "second-match-container"
+        );
+        if (!resultsData) {
+          topMatchContainer.innerHTML =
+            '<p class="text-red-500 col-span-2">Could not find quiz results. Please <a href="quiz.html" class="underline font-bold">take the quiz first</a>.</p>';
+          secondMatchContainer.style.display = "none";
+          return;
+        }
+        const sortedScores = JSON.parse(resultsData);
+        const topCategory = sortedScores[0][0];
+        const secondCategory = sortedScores[1][0];
+        const topMatchCareer = recommendedCareers[topCategory]
+          ? recommendedCareers[topCategory][0]
+          : null;
+        const secondMatchCareer = recommendedCareers[secondCategory]
+          ? recommendedCareers[secondCategory][0]
+          : null;
+        if (topMatchCareer) {
+          topMatchContainer.innerHTML = createMatchCard(topMatchCareer, true);
+        } else {
+          topMatchContainer.innerHTML =
+            '<p class="text-red-500">No top match career found.</p>';
+        }
+        if (secondMatchCareer) {
+          secondMatchContainer.innerHTML = createMatchCard(
+            secondMatchCareer,
+            false
+          );
+        } else {
+          secondMatchContainer.style.display = "none";
+        }
+
+        // Load profile picture
+        const userProfile = JSON.parse(localStorage.getItem("userProfile"));
+        const headerPic = document.getElementById("header-profile-pic");
+        if (headerPic) {
+          const picUrl =
+            userProfile && userProfile.picUrl
+              ? userProfile.picUrl
+              : "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2";
+          headerPic.style.backgroundImage = `url('${picUrl}')`;
+        }
+      });
+    </script>
+  </body>
+</html>

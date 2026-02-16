@@ -1,0 +1,323 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <title>Career Quiz - SkillGraphAI</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <!-- HEADER -->
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-slate-200 px-10 py-3">
+          <div class="flex items-center gap-4 text-[#0d141c]"><a href="index.html" class="flex items-center gap-4 text-[#0d141c]"><div class="size-4"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor"></path></svg></div><h2 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em]">SkillGraphAI</h2></a></div>
+          <div class="flex flex-1 justify-end gap-8"><div class="flex items-center gap-9"><a class="text-[#49739c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="dashboard.html">Dashboard</a><a class="text-[#0d141c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="roadmap.html">Roadmaps</a><a class="text-[#49739c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="savedcourse.html">My Library</a></div><div class="flex items-center gap-4"><a href="index.html" class="text-[#49739c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors">Logout</a><div class="size-10 rounded-full bg-center bg-no-repeat bg-cover" style='background-image: url("https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2")'></div></div></div>
+        </header>
+
+        <main class="flex-1 px-10 py-8 bg-slate-100 flex items-center justify-center">
+          <div class="w-full max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md border border-slate-200">
+            <!-- Progress Bar -->
+            <div class="flex flex-col gap-3 p-4">
+              <div class="flex gap-6 justify-between"><p class="text-[#0d141c] text-base font-medium leading-normal">Progress</p></div>
+              <div class="rounded-full bg-[#e7edf4] h-2">
+                <div id="progress-bar" class="h-2 rounded-full bg-[#0d80f2]" style="width: 0%;"></div>
+              </div>
+              <p id="progress-text" class="text-[#49739c] text-sm font-normal leading-normal">Question 1 of 20</p>
+            </div>
+
+            <!-- Question -->
+            <h2 id="question-text" class="tracking-tight text-2xl font-bold leading-tight px-4 text-left pb-5 pt-5"></h2>
+
+            <!-- Answers -->
+            <div id="answers-container" class="flex flex-col items-center gap-4 px-4 py-3"></div>
+
+            <!-- Result Display in green box -->
+            <div id="result-display" class="mt-6 p-4 bg-green-100 rounded-lg text-green-800 text-lg font-semibold hidden"></div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between mt-8 px-4">
+              <button id="prev-btn" class="flex items-center justify-center rounded-lg h-10 px-5 bg-[#e7edf4] text-[#49739c] text-sm font-bold">Previous</button>
+              <button id="next-btn" class="flex items-center justify-center rounded-lg h-10 px-5 bg-[#0d80f2] text-slate-50 text-sm font-bold">Next</button>
+              <a id="results-btn" href="result.html" class="hidden items-center justify-center rounded-lg h-10 px-5 bg-green-500 text-slate-50 text-sm font-bold">See Results</a>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const quizData = [
+        {
+          question: "When faced with a complex problem, what is your first instinct?",
+          answers: [
+            {
+              text: "Break it down into smaller, logical steps and analyze the data.",
+              scores: { technical: 2, business: 1 },
+            },
+            { text: "Brainstorm creative and unconventional solutions.", scores: { creative: 2 } },
+            {
+              text: "Talk to people involved to understand their perspectives and needs.",
+              scores: { business: 2, creative: 1 },
+            },
+            { text: "Build a prototype or working model to test ideas.", scores: { technical: 2 } },
+          ],
+        },
+        {
+          question: "Which work environment sounds most appealing?",
+          answers: [
+            { text: "A quiet, focused space where I can solve problems independently.", scores: { technical: 2 } },
+            { text: "A vibrant, collaborative studio where ideas are shared openly.", scores: { creative: 2, business: 1 } },
+            { text: "A dynamic office where I'm meeting with clients and stakeholders.", scores: { business: 2 } },
+            { text: "A workshop or lab where I can build and experiment with tangible things.", scores: { technical: 2, creative: 1 } },
+          ],
+        },
+        {
+          question: "You're given a new software tool. What do you do first?",
+          answers: [
+            { text: "Read the entire documentation to understand how it works.", scores: { technical: 2 } },
+            { text: "Start clicking around to see what it can do, learning by trial and error.", scores: { creative: 2 } },
+            { text: "Ask a colleague for a quick tutorial on the most important features.", scores: { business: 2 } },
+            { text: "Try to automate a simple task with it immediately.", scores: { technical: 2, business: 1 } },
+          ],
+        },
+        {
+          question: "A project you are proud of is complete. What is the most satisfying part?",
+          answers: [
+            { text: "The clean, efficient code or system I built works perfectly.", scores: { technical: 2 } },
+            { text: "The final design is beautiful and visually impressive.", scores: { creative: 2 } },
+            { text: "The project solved a major problem for the client or company.", scores: { business: 2 } },
+            { text: "Seeing the positive feedback from users who interact with it.", scores: { creative: 1, business: 1 } },
+          ],
+        },
+        {
+          question: "How do you prefer to learn a new skill?",
+          answers: [
+            { text: "Through structured online courses with clear steps and examples.", scores: { technical: 2 } },
+            { text: "By watching inspirational videos and trying to replicate the results myself.", scores: { creative: 2 } },
+            { text: "By joining a workshop or group where I can learn with others.", scores: { business: 2 } },
+            { text: "By taking things apart to see how they work and putting them back together.", scores: { technical: 2 } },
+          ],
+        },
+        {
+          question: "What kind of task energizes you the most?",
+          answers: [
+            { text: "Organizing a large dataset to find hidden patterns.", scores: { technical: 2, business: 1 } },
+            { text: "Creating a brand new logo and color palette from scratch.", scores: { creative: 2 } },
+            { text: "Negotiating a deal or presenting a new idea to a group.", scores: { business: 2 } },
+            { text: "Fixing a complex bug in a piece of software.", scores: { technical: 2 } },
+          ],
+        },
+        {
+          question: "You have a free afternoon. What are you most likely to do?",
+          answers: [
+            { text: "Work on a personal coding project or learn a new programming language.", scores: { technical: 2 } },
+            { text: "Sketch, paint, write, or play a musical instrument.", scores: { creative: 2 } },
+            { text: "Network with people on LinkedIn or attend a local meetup.", scores: { business: 2 } },
+            { text: "Read a non-fiction book about technology, science, or business strategy.", scores: { technical: 1, business: 1 } },
+          ],
+        },
+        {
+          question: "When collaborating on a team, what role do you naturally take?",
+          answers: [
+            { text: "The technical expert who provides data and ensures things work.", scores: { technical: 2 } },
+            { text: "The idea generator who comes up with the creative vision.", scores: { creative: 2 } },
+            { text: "The coordinator who organizes tasks and keeps everyone on the same page.", scores: { business: 2 } },
+            { text: "The mediator who helps solve conflicts and ensures everyone feels heard.", scores: { business: 2 } },
+          ],
+        },
+        {
+          question: "Which statement best describes you?",
+          answers: [
+            { text: "I enjoy logic, structure, and clear rules.", scores: { technical: 2 } },
+            { text: "I am driven by aesthetics, emotion, and self-expression.", scores: { creative: 2 } },
+            { text: "I am motivated by achieving goals and driving growth.", scores: { business: 2 } },
+            { text: "I find satisfaction in helping others and improving their experience.", scores: { creative: 1, business: 1 } },
+          ],
+        },
+        {
+          question: "A project is failing. What's your first move?",
+          answers: [
+            { text: "Analyze the data to pinpoint the exact source of the failure.", scores: { technical: 2, business: 1 } },
+            { text: "Rethink the entire approach and brainstorm a new, creative solution.", scores: { creative: 2 } },
+            { text: "Call a team meeting to discuss what went wrong and what can be learned.", scores: { business: 2 } },
+            { text: "Create a step-by-step recovery plan with clear tasks and deadlines.", scores: { business: 2, technical: 1 } },
+          ],
+        },
+        {
+          question: "What is more important in a product?",
+          answers: [
+            { text: "It is technically robust, secure, and efficient.", scores: { technical: 2 } },
+            { text: "It is beautiful, intuitive, and a joy to use.", scores: { creative: 2 } },
+            { text: "It is profitable and has a strong market position.", scores: { business: 2 } },
+            { text: "It has a positive impact on its users' lives.", scores: { creative: 1, business: 1 } },
+          ],
+        },
+        {
+          question: "You're building a presentation. What do you focus on most?",
+          answers: [
+            { text: "The accuracy of the data and the logic of the arguments.", scores: { technical: 2, business: 1 } },
+            { text: "The visual design, storytelling, and emotional impact.", scores: { creative: 2 } },
+            { text: "The key takeaways and the call-to-action for the audience.", scores: { business: 2 } },
+            { text: "Making sure the information is easy to understand for everyone.", scores: { creative: 1, business: 1 } },
+          ],
+        },
+        {
+          question: "How do you feel about ambiguity and uncertainty in a project?",
+          answers: [
+            { text: "I dislike it; I prefer clear requirements and a predictable outcome.", scores: { technical: 2 } },
+            { text: "I enjoy it; it's an opportunity to explore and create something new.", scores: { creative: 2 } },
+            { text: "I see it as a challenge to manage and create a strategy around.", scores: { business: 2 } },
+            { text: "I am comfortable with it as long as the team communicates well.", scores: { business: 2 } },
+          ],
+        },
+        {
+          question: "What kind of feedback is most valuable to you?",
+          answers: [
+            { text: "Specific, data-driven feedback on how to improve performance.", scores: { technical: 2 } },
+            { text: "Creative critique on the aesthetics and originality of my work.", scores: { creative: 2 } },
+            { text: "Strategic feedback on how my work impacts the business goals.", scores: { business: 2 } },
+            { text: "Feedback from users about how my work made them feel.", scores: { creative: 1, business: 1 } },
+          ],
+        },
+        {
+          question: "Which of these fields sounds the most interesting to explore?",
+          answers: [
+            { text: "Artificial Intelligence and Robotics", scores: { technical: 2 } },
+            { text: "Digital Art and Animation", scores: { creative: 2 } },
+            { text: "Entrepreneurship and Startups", scores: { business: 2 } },
+            { text: "User Psychology and Experience Design", scores: { creative: 1, business: 1 } },
+          ],
+        },
+        {
+          question: "When you finish a task, what is your next step?",
+          answers: [
+            { text: "Refactor the code or process to make it more efficient.", scores: { technical: 2 } },
+            { text: "Start brainstorming ideas for the next creative challenge.", scores: { creative: 2 } },
+            { text: "Report the completion and ask what the next business priority is.", scores: { business: 2 } },
+            { text: "Review the work one last time to check for any small imperfections.", scores: { creative: 1 } },
+          ],
+        },
+        {
+          question: "What's more important in a team member?",
+          answers: [
+            { text: "Technical proficiency and deep knowledge in their area.", scores: { technical: 2 } },
+            { text: "A fresh perspective and the ability to think outside the box.", scores: { creative: 2 } },
+            { text: "Reliability and a strong focus on meeting team goals.", scores: { business: 2 } },
+            { text: "Strong communication and collaboration skills.", scores: { business: 2, creative: 1 } },
+          ],
+        },
+        {
+          question: "How do you prefer to spend your time at a social gathering?",
+          answers: [
+            { text: "Having a deep conversation with one or two people about a topic I'm passionate about.", scores: { technical: 2, creative: 1 } },
+            { text: "Observing the group, the decor, and how people are interacting.", scores: { creative: 2 } },
+            { text: "Meeting as many new people as possible and making new connections.", scores: { business: 2 } },
+            { text: "Helping the host to make sure everything is running smoothly.", scores: { business: 2 } },
+          ],
+        },
+        
+      ];
+
+      const progressBar = document.getElementById("progress-bar");
+      const progressText = document.getElementById("progress-text");
+      const questionText = document.getElementById("question-text");
+      const answersContainer = document.getElementById("answers-container");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const resultsBtn = document.getElementById("results-btn");
+      let currentQuestionIndex = 0;
+      let userAnswers = new Array(quizData.length).fill(null);
+
+      function renderQuestion() {
+        const progress = (currentQuestionIndex / quizData.length) * 100;
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+        const currentQuestion = quizData[currentQuestionIndex];
+        questionText.textContent = currentQuestion.question;
+        answersContainer.innerHTML = "";
+        currentQuestion.answers.forEach((answer, index) => {
+          const button = document.createElement("button");
+          button.textContent = answer.text;
+          button.classList.add(
+            "w-full",
+            "text-left",
+            "p-4",
+            "rounded-lg",
+            "bg-slate-100",
+            "hover:bg-blue-100",
+            "hover:border-blue-500",
+            "border",
+            "border-transparent",
+            "transition-colors"
+          );
+          if (userAnswers[currentQuestionIndex] === index) {
+            button.classList.add("bg-blue-100", "border-blue-500");
+          }
+          button.onclick = () => selectAnswer(index);
+          answersContainer.appendChild(button);
+        });
+        prevBtn.style.visibility = currentQuestionIndex === 0 ? "hidden" : "visible";
+        if (currentQuestionIndex === quizData.length - 1) {
+          nextBtn.classList.add("hidden");
+          resultsBtn.classList.remove("hidden");
+        } else {
+          nextBtn.classList.remove("hidden");
+          resultsBtn.classList.add("hidden");
+        }
+      }
+
+      function selectAnswer(index) {
+        userAnswers[currentQuestionIndex] = index;
+        renderQuestion();
+        setTimeout(() => {
+          if (currentQuestionIndex < quizData.length - 1) {
+            nextQuestion();
+          }
+        }, 300);
+      }
+
+      function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+          currentQuestionIndex--;
+          renderQuestion();
+        }
+      }
+
+      function nextQuestion() {
+        if (currentQuestionIndex < quizData.length - 1) {
+          currentQuestionIndex++;
+          renderQuestion();
+        }
+      }
+
+      function calculateResults() {
+        let scores = { technical: 0, creative: 0, business: 0 };
+        userAnswers.forEach((answerIndex, questionIndex) => {
+          if (answerIndex !== null) {
+            const answer = quizData[questionIndex].answers[answerIndex];
+            for (const category in answer.scores) {
+              scores[category] += answer.scores[category];
+            }
+          }
+        });
+        const sortedScores = Object.entries(scores).sort(([, a], [, b]) => b - a);
+        localStorage.setItem("quizResults", JSON.stringify(sortedScores));
+      }
+
+      prevBtn.addEventListener("click", prevQuestion);
+      nextBtn.addEventListener("click", nextQuestion);
+      resultsBtn.addEventListener("click", () => {
+        calculateResults();
+        window.location.href = "result.html";
+      });
+
+      renderQuestion();
+    </script>
+  </body>
+</html>

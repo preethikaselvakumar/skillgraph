@@ -1,0 +1,154 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+    <title>My Profile - SkillGraphAI</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <!-- HEADER (The profile picture here will also update) -->
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-slate-200 px-10 py-3">
+            <div class="flex items-center gap-4 text-[#0d141c]"><a href="index.html" class="flex items-center gap-4 text-[#0d141c]"><div class="size-4"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor"></path></svg></div><h2 class="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em]">SkillGraph</h2></a></div>
+            <div class="flex flex-1 justify-end gap-8"><div class="flex items-center gap-9"><a class="text-[#49739c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="dashboard.html">Dashboard</a><a class="text-[#49739c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="roadmap.html">Roadmaps</a><a class="text-[#49739c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors" href="savedcourse.html">My Library</a></div><div class="flex items-center gap-4"><a href="index.html" class="text-[#49739c] text-sm font-medium leading-normal hover:text-[#0d80f2] transition-colors">Logout</a><a href="profile.html"><div id="header-profile-pic" class="size-10 rounded-full bg-center bg-no-repeat bg-cover border-2 border-[#0d80f2]"></div></a></div></div>
+        </header>
+
+        <main class="flex-1 px-10 py-8 bg-slate-100">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md border border-slate-200 p-8 flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-shrink-0 relative">
+                        <div id="profile-pic-display" class="size-32 rounded-full bg-center bg-no-repeat bg-cover ring-4 ring-offset-2 ring-[#0d80f2]"></div>
+                        <div id="edit-pic-overlay" class="hidden absolute inset-0 rounded-full bg-black bg-opacity-50 flex items-center justify-center text-white cursor-pointer">
+                            <span>Change</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h1 id="profile-name-header" class="text-[#0d141c] text-4xl font-bold leading-tight tracking-tight">Preethika</h1>
+                        <p id="profile-title-header" class="text-[#49739c] text-lg font-normal leading-normal mt-1">Aspiring Software Engineer | Student</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <button id="edit-profile-btn" class="flex items-center justify-center rounded-lg h-10 px-5 bg-[#0d80f2] text-slate-50 text-sm font-bold">Edit Profile</button>
+                        <button id="save-profile-btn" class="hidden items-center justify-center rounded-lg h-10 px-5 bg-green-500 text-slate-50 text-sm font-bold">Save Changes</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md border border-slate-200 p-8 mt-8">
+                    <h2 class="text-2xl font-bold text-[#0d141c]">Profile Details</h2>
+                    <div class="mt-6 border-t border-slate-200">
+                        <dl class="divide-y divide-slate-200">
+                            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
+                                <dt class="text-sm font-medium text-slate-500">Full Name</dt>
+                                <dd class="mt-1 text-sm text-slate-900 sm:mt-0 sm:col-span-2">
+                                    <span class="view-mode" id="view-name">Preethika</span>
+                                    <input type="text" id="edit-name" class="edit-mode hidden form-input w-full rounded-md border-slate-300 shadow-sm" value="Preethika">
+                                </dd>
+                            </div>
+                            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
+                                <dt class="text-sm font-medium text-slate-500">Title / Role</dt>
+                                <dd class="mt-1 text-sm text-slate-900 sm:mt-0 sm:col-span-2">
+                                    <span class="view-mode" id="view-title">Aspiring Software Engineer | Student</span>
+                                    <input type="text" id="edit-title" class="edit-mode hidden form-input w-full rounded-md border-slate-300 shadow-sm" value="Aspiring Software Engineer | Student">
+                                </dd>
+                            </div>
+                            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
+                                <dt class="text-sm font-medium text-slate-500">About</dt>
+                                <dd class="mt-1 text-sm text-slate-900 sm:mt-0 sm:col-span-2">
+                                    <span class="view-mode" id="view-about">A dedicated and passionate student...</span>
+                                    <textarea id="edit-about" class="edit-mode hidden form-textarea w-full rounded-md border-slate-300 shadow-sm">A dedicated and passionate student...</textarea>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </main>
+      </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const defaultProfile = {
+                name: 'Preethika',
+                title: 'Aspiring Software Engineer | Student',
+                about: 'A dedicated and passionate student with a strong interest in web development. Eager to apply my skills in a professional setting.',
+                picUrl: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
+            };
+
+            const editBtn = document.getElementById('edit-profile-btn');
+            const saveBtn = document.getElementById('save-profile-btn');
+            const editPicOverlay = document.getElementById('edit-pic-overlay');
+            const profilePicDisplay = document.getElementById('profile-pic-display');
+            const headerProfilePic = document.getElementById('header-profile-pic');
+            
+            const viewSpans = document.querySelectorAll('.view-mode');
+            const editInputs = document.querySelectorAll('.edit-mode');
+
+            function loadProfileData() {
+                const userProfile = JSON.parse(localStorage.getItem('userProfile')) || defaultProfile;
+                
+                document.getElementById('profile-name-header').textContent = userProfile.name;
+                document.getElementById('profile-title-header').textContent = userProfile.title;
+                document.getElementById('view-name').textContent = userProfile.name;
+                document.getElementById('view-title').textContent = userProfile.title;
+                document.getElementById('view-about').textContent = userProfile.about;
+
+                document.getElementById('edit-name').value = userProfile.name;
+                document.getElementById('edit-title').value = userProfile.title;
+                document.getElementById('edit-about').value = userProfile.about;
+
+                profilePicDisplay.style.backgroundImage = `url('${userProfile.picUrl}')`;
+                headerProfilePic.style.backgroundImage = `url('${userProfile.picUrl}')`;
+            }
+            
+            function enterEditMode() {
+                viewSpans.forEach(el => el.classList.add('hidden'));
+                editInputs.forEach(el => el.classList.remove('hidden'));
+                editPicOverlay.classList.remove('hidden');
+                editBtn.classList.add('hidden');
+                saveBtn.classList.remove('hidden');
+            }
+            
+            function saveAndExitEditMode() {
+                const currentProfile = JSON.parse(localStorage.getItem('userProfile')) || defaultProfile;
+                const updatedProfile = {
+                    name: document.getElementById('edit-name').value,
+                    title: document.getElementById('edit-title').value,
+                    about: document.getElementById('edit-about').value,
+                    picUrl: currentProfile.picUrl // Keep the current picture URL unless changed
+                };
+
+                localStorage.setItem('userProfile', JSON.stringify(updatedProfile));
+                loadProfileData();
+
+                viewSpans.forEach(el => el.classList.remove('hidden'));
+                editInputs.forEach(el => el.classList.add('hidden'));
+                editPicOverlay.classList.add('hidden');
+                saveBtn.classList.add('hidden');
+                editBtn.classList.remove('hidden');
+            }
+
+            editPicOverlay.addEventListener('click', function() {
+                const newPicUrl = prompt("Please paste a new image URL for your profile picture:", "https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2");
+                if (newPicUrl) {
+                    const userProfile = JSON.parse(localStorage.getItem('userProfile')) || defaultProfile;
+                    userProfile.picUrl = newPicUrl;
+                    localStorage.setItem('userProfile', JSON.stringify(userProfile));
+                    loadProfileData(); // Reload to show the new picture immediately
+                }
+            });
+
+            editBtn.addEventListener('click', enterEditMode);
+            saveBtn.addEventListener('click', saveAndExitEditMode);
+
+            loadProfileData();
+        });
+    </script>
+  </body>
+</html>
